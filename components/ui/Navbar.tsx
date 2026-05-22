@@ -66,12 +66,15 @@ export default function Navbar() {
             ))}
           </div>
 
-          <a
-            href="mailto:nigussiefolikia@gmail.com"
+          <button
+            onClick={() => {
+              const el = document.querySelector('#contact');
+              if (el) el.scrollIntoView({ behavior: 'smooth' });
+            }}
             className="hidden md:inline-flex font-mono text-[0.8rem] tracking-widest text-ink border border-white/[0.12] hover:border-accent hover:text-accent px-5 py-2 rounded-sm transition-all duration-200"
           >
             Get in touch →
-          </a>
+          </button>
 
           <button
             onClick={() => setMobileOpen(!mobileOpen)}

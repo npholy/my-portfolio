@@ -90,9 +90,8 @@ export default function Resume() {
               </p>
 
               <a
-                href="/resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/resume/FOLIKIA's resume.pdf"
+                download="Folikia_Nigussie_Resume.pdf"
                 className="w-full inline-flex items-center justify-center gap-2 font-mono text-[0.8rem] tracking-[0.05em] px-6 py-3.5 bg-accent text-white rounded-sm hover:bg-accent-light transition-all duration-200"
               >
                 Download Resume

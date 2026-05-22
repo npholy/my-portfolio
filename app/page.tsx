@@ -133,12 +133,15 @@ export default function Home() {
               <p className="font-display font-bold text-xl sm:text-2xl tracking-tight">
                 Folikia Nigussie
               </p>
-              <a
-                href={MAILTO}
-                className="inline-flex items-center gap-2 font-mono text-sm tracking-wide text-accent hover:text-accent-light transition-colors w-fit no-underline"
+              <button
+                onClick={() => {
+                  const el = document.querySelector('#contact');
+                  if (el) el.scrollIntoView({ behavior: 'smooth' });
+                }}
+                className="inline-flex items-center gap-2 font-mono text-sm tracking-wide text-accent hover:text-accent-light transition-colors w-fit cursor-pointer"
               >
                 Get in touch →
-              </a>
+              </button>
             </motion.div>
 
             <motion.p

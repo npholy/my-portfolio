@@ -1,8 +1,9 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { motion, useInView } from "framer-motion";
+import { useRef, useState, useEffect, useCallback } from "react";
+import { motion, useInView, AnimatePresence } from "framer-motion";
 
+// ── Contact info links ─────────────────────────────────────────────────────
 const contactLinks = [
   {
     icon: (
@@ -56,186 +57,424 @@ const contactLinks = [
   },
 ];
 
+// ── Toast notification component ───────────────────────────────────────────
+type ToastType = "success" | "error";
+
+function Toast({
+  message,
+  type,
+  onClose,
+}: {
+  message: string;
+  type: ToastType;
+  onClose: () => void;
+}) {
+  useEffect(() => {
+    const timer = setTimeout(onClose, 5000);
+    return () => clearTimeout(timer);
+  }, [onClose]);
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 40, scale: 0.95 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      exit={{ opacity: 0, y: 20, scale: 0.95 }}
+      transition={{ duration: 0.3, ease: "easeOut" }}
+      className="fixed bottom-6 right-6 z-[100] max-w-sm"
+    >
+      <div
+        className={`flex items-start gap-3 px-5 py-4 rounded-sm border backdrop-blur-xl shadow-2xl ${
+          type === "success"
+            ? "bg-accent/10 border-accent/30 text-accent"
+            : "bg-red-500/10 border-red-500/30 text-red-400"
+        }`}
+      >
+        {/* Icon */}
+        <div className="mt-0.5 shrink-0">
+          {type === "success" ? (
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
+              <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+              <polyline points="22 4 12 14.01 9 11.01" />
+            </svg>
+          ) : (
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <line x1="15" y1="9" x2="9" y2="15" />
+              <line x1="9" y1="9" x2="15" y2="15" />
+            </svg>
+          )}
+        </div>
+
+        {/* Text */}
+        <div className="flex-1">
+          <p className="font-mono text-[0.8rem] tracking-wide font-medium">
+            {type === "success" ? "Message sent!" : "Something went wrong"}
+          </p>
+          <p className="text-[0.75rem] text-ink-2 font-light mt-0.5 leading-relaxed">
+            {message}
+          </p>
+        </div>
+
+        {/* Close */}
+        <button
+          onClick={onClose}
+          className="shrink-0 opacity-50 hover:opacity-100 transition-opacity mt-0.5"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </motion.div>
+  );
+}
+
+// ── Spinner component ──────────────────────────────────────────────────────
+function Spinner() {
+  return (
+    <svg
+      className="animate-spin"
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+    >
+      <circle
+        cx="12"
+        cy="12"
+        r="10"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeDasharray="31.4 31.4"
+        strokeDashoffset="10"
+      />
+    </svg>
+  );
+}
+
+// ── Main Contact component ─────────────────────────────────────────────────
 export default function Contact() {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
 
   const [form, setForm] = useState({ name: "", email: "", message: "" });
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({});
+  const [toast, setToast] = useState<{ message: string; type: ToastType } | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const dismissToast = useCallback(() => setToast(null), []);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!form.name || !form.email || !form.message) return;
-    window.location.href = `mailto:nigussiefolikia@gmail.com?subject=Portfolio Inquiry from ${encodeURIComponent(form.name)}&body=${encodeURIComponent(form.message)}`;
-    setSent(true);
+    setFieldErrors({});
+
+    // Client-side quick validation
+    if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
+      setToast({ message: "Please fill in all fields.", type: "error" });
+      return;
+    }
+
+    setStatus("sending");
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        // Validation errors from API
+        if (data.errors) {
+          setFieldErrors(data.errors);
+          const firstError = Object.values(data.errors).flat()[0];
+          setToast({ message: (firstError as string) || "Please check your input.", type: "error" });
+        } else {
+          setToast({ message: data.error || "Failed to send message. Please try again.", type: "error" });
+        }
+        setStatus("error");
+        return;
+      }
+
+      // Success
+      setStatus("sent");
+      setForm({ name: "", email: "", message: "" });
+      setToast({
+        message: "Your message has been delivered. I'll get back to you soon!",
+        type: "success",
+      });
+    } catch {
+      setStatus("error");
+      setToast({
+        message: "Network error. Please check your connection and try again.",
+        type: "error",
+      });
+    }
   };
 
+  const isSending = status === "sending";
+
   return (
-    <section
-      id="contact"
-      className="py-24 border-t border-white/[0.07]"
-      ref={ref}
-    >
-      <div className="max-w-[1100px] mx-auto px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-start">
-          {/* Left */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5 }}
-          >
-            <div className="flex items-center gap-3 font-mono text-[0.7rem] tracking-[0.15em] text-accent uppercase mb-6">
-              <span className="w-6 h-px bg-accent" />
-              Contact
-            </div>
-            <h2
-              className="font-display font-extrabold tracking-[-0.04em] leading-[1.0] mb-6"
-              style={{ fontSize: "clamp(2rem,4vw,3.5rem)" }}
+    <>
+      <section
+        id="contact"
+        className="py-24 border-t border-white/[0.07]"
+        ref={ref}
+      >
+        <div className="max-w-[1100px] mx-auto px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-start">
+            {/* Left */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.5 }}
             >
-              Let&apos;s build
-              <br />
-              <span className="text-accent">something</span>
-              <br />
-              together.
-            </h2>
-            <p className="text-[0.95rem] text-ink-2 font-light leading-[1.85] mb-8 max-w-sm">
-              Open to backend engineering roles, collaborative projects, and
-              opportunities where I can contribute to systems that matter.
-            </p>
-
-            <div className="flex flex-col gap-3">
-              {contactLinks.map((link) => (
-                <motion.a
-                  key={link.label}
-                  href={link.href}
-                  target={
-                    link.href.startsWith("http") ? "_blank" : undefined
-                  }
-                  rel="noopener noreferrer"
-                  initial={{ opacity: 0, x: -10 }}
-                  animate={inView ? { opacity: 1, x: 0 } : {}}
-                  transition={{ duration: 0.4, delay: 0.2 }}
-                  className="flex items-center gap-4 font-mono text-[0.78rem] tracking-[0.05em] text-ink-2 border border-white/[0.07] px-4 py-3.5 rounded-sm hover:border-accent hover:text-ink hover:bg-accent/10 transition-all duration-200 group"
-                >
-                  <span className="opacity-50 group-hover:opacity-100 transition-opacity">
-                    {link.icon}
-                  </span>
-                  {link.label}
-                </motion.a>
-              ))}
-            </div>
-          </motion.div>
-
-          {/* Right — form */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5, delay: 0.15 }}
-          >
-            {sent ? (
-              <div className="h-full flex flex-col items-start justify-center gap-4 py-12">
-                <div className="w-12 h-12 rounded-sm bg-accent/10 border border-accent/20 flex items-center justify-center">
-                  <svg
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="#0088ff"
-                    strokeWidth="2"
-                  >
-                    <path d="M5 13l4 4L19 7" />
-                  </svg>
-                </div>
-                <p className="font-display font-bold text-xl tracking-tight">
-                  Message sent.
-                </p>
-                <p className="text-sm text-ink-2 font-light">
-                  Your email client should have opened. I&apos;ll get back to
-                  you shortly.
-                </p>
-                <button
-                  onClick={() => setSent(false)}
-                  className="font-mono text-xs tracking-widest text-ink-3 hover:text-accent transition-colors mt-2"
-                >
-                  Send another →
-                </button>
+              <div className="flex items-center gap-3 font-mono text-[0.7rem] tracking-[0.15em] text-accent uppercase mb-6">
+                <span className="w-6 h-px bg-accent" />
+                Contact
               </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="flex flex-col gap-5">
-                {[
-                  {
-                    id: "name",
-                    label: "Name",
-                    type: "text",
-                    placeholder: "Your name",
-                  },
-                  {
-                    id: "email",
-                    label: "Email",
-                    type: "email",
-                    placeholder: "your@email.com",
-                  },
-                ].map((field) => (
-                  <div key={field.id}>
+              <h2
+                className="font-display font-extrabold tracking-[-0.04em] leading-[1.0] mb-6"
+                style={{ fontSize: "clamp(2rem,4vw,3.5rem)" }}
+              >
+                Let&apos;s build
+                <br />
+                <span className="text-accent">something</span>
+                <br />
+                together.
+              </h2>
+              <p className="text-[0.95rem] text-ink-2 font-light leading-[1.85] mb-8 max-w-sm">
+                Open to backend engineering roles, collaborative projects, and
+                opportunities where I can contribute to systems that matter.
+              </p>
+
+              <div className="flex flex-col gap-3">
+                {contactLinks.map((link) => (
+                  <motion.a
+                    key={link.label}
+                    href={link.href}
+                    target={
+                      link.href.startsWith("http") ? "_blank" : undefined
+                    }
+                    rel="noopener noreferrer"
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={inView ? { opacity: 1, x: 0 } : {}}
+                    transition={{ duration: 0.4, delay: 0.2 }}
+                    className="flex items-center gap-4 font-mono text-[0.78rem] tracking-[0.05em] text-ink-2 border border-white/[0.07] px-4 py-3.5 rounded-sm hover:border-accent hover:text-ink hover:bg-accent/10 transition-all duration-200 group"
+                  >
+                    <span className="opacity-50 group-hover:opacity-100 transition-opacity">
+                      {link.icon}
+                    </span>
+                    {link.label}
+                  </motion.a>
+                ))}
+              </div>
+            </motion.div>
+
+            {/* Right — form */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.5, delay: 0.15 }}
+            >
+              {status === "sent" ? (
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.4 }}
+                  className="h-full flex flex-col items-start justify-center gap-4 py-12"
+                >
+                  <div className="w-14 h-14 rounded-sm bg-accent/10 border border-accent/20 flex items-center justify-center">
+                    <svg
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="#0088ff"
+                      strokeWidth="2"
+                    >
+                      <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                      <polyline points="22 4 12 14.01 9 11.01" />
+                    </svg>
+                  </div>
+                  <p className="font-display font-bold text-xl tracking-tight">
+                    Message sent successfully!
+                  </p>
+                  <p className="text-sm text-ink-2 font-light leading-relaxed max-w-xs">
+                    Thank you for reaching out. I&apos;ll review your message
+                    and get back to you as soon as possible.
+                  </p>
+                  <button
+                    onClick={() => setStatus("idle")}
+                    className="inline-flex items-center gap-1.5 font-mono text-xs tracking-widest text-ink-3 hover:text-accent transition-colors mt-2 group"
+                  >
+                    Send another message
+                    <svg
+                      width="12"
+                      height="12"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      className="group-hover:translate-x-0.5 transition-transform"
+                    >
+                      <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                  </button>
+                </motion.div>
+              ) : (
+                <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+                  {[
+                    {
+                      id: "name",
+                      label: "Name",
+                      type: "text",
+                      placeholder: "Your name",
+                    },
+                    {
+                      id: "email",
+                      label: "Email",
+                      type: "email",
+                      placeholder: "your@email.com",
+                    },
+                  ].map((field) => (
+                    <div key={field.id}>
+                      <label
+                        htmlFor={field.id}
+                        className="block font-mono text-[0.68rem] tracking-[0.12em] text-ink-3 uppercase mb-2"
+                      >
+                        {field.label}
+                      </label>
+                      <input
+                        suppressHydrationWarning
+                        id={field.id}
+                        type={field.type}
+                        required
+                        placeholder={field.placeholder}
+                        value={form[field.id as keyof typeof form]}
+                        onChange={(e) =>
+                          setForm((f) => ({ ...f, [field.id]: e.target.value }))
+                        }
+                        disabled={isSending}
+                        className={`w-full bg-[#141414] border rounded-sm px-4 py-3 text-ink text-[0.9rem] placeholder:text-ink-3 outline-none transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed ${
+                          fieldErrors[field.id]
+                            ? "border-red-500/50 focus:border-red-500"
+                            : "border-white/[0.07] focus:border-accent"
+                        }`}
+                      />
+                      {fieldErrors[field.id] && (
+                        <p className="text-red-400 text-xs font-mono mt-1.5 tracking-wide">
+                          {fieldErrors[field.id][0]}
+                        </p>
+                      )}
+                    </div>
+                  ))}
+
+                  <div>
                     <label
-                      htmlFor={field.id}
+                      htmlFor="message"
                       className="block font-mono text-[0.68rem] tracking-[0.12em] text-ink-3 uppercase mb-2"
                     >
-                      {field.label}
+                      Message
                     </label>
-                    <input
-                      id={field.id}
-                      type={field.type}
-                      placeholder={field.placeholder}
-                      value={form[field.id as keyof typeof form]}
+                    <textarea
+                      suppressHydrationWarning
+                      id="message"
+                      rows={5}
+                      required
+                      placeholder="Tell me about your project or opportunity..."
+                      value={form.message}
                       onChange={(e) =>
-                        setForm((f) => ({ ...f, [field.id]: e.target.value }))
+                        setForm((f) => ({ ...f, message: e.target.value }))
                       }
-                      className="w-full bg-[#141414] border border-white/[0.07] rounded-sm px-4 py-3 text-ink text-[0.9rem] placeholder:text-ink-3 outline-none focus:border-accent transition-colors duration-200"
+                      disabled={isSending}
+                      className={`w-full bg-[#141414] border rounded-sm px-4 py-3 text-ink text-[0.9rem] placeholder:text-ink-3 outline-none transition-colors duration-200 resize-none disabled:opacity-50 disabled:cursor-not-allowed ${
+                        fieldErrors.message
+                          ? "border-red-500/50 focus:border-red-500"
+                          : "border-white/[0.07] focus:border-accent"
+                      }`}
                     />
+                    {fieldErrors.message && (
+                      <p className="text-red-400 text-xs font-mono mt-1.5 tracking-wide">
+                        {fieldErrors.message[0]}
+                      </p>
+                    )}
                   </div>
-                ))}
 
-                <div>
-                  <label
-                    htmlFor="message"
-                    className="block font-mono text-[0.68rem] tracking-[0.12em] text-ink-3 uppercase mb-2"
+                  <button
+                    suppressHydrationWarning
+                    type="submit"
+                    disabled={isSending}
+                    className="w-full flex items-center justify-center gap-2 font-mono text-[0.825rem] tracking-[0.05em] px-6 py-3.5 bg-accent text-white rounded-sm hover:bg-[#3399ff] transition-all duration-200 hover:-translate-y-px disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:hover:bg-accent"
                   >
-                    Message
-                  </label>
-                  <textarea
-                    id="message"
-                    rows={5}
-                    placeholder="Tell me about your project or opportunity..."
-                    value={form.message}
-                    onChange={(e) =>
-                      setForm((f) => ({ ...f, message: e.target.value }))
-                    }
-                    className="w-full bg-[#141414] border border-white/[0.07] rounded-sm px-4 py-3 text-ink text-[0.9rem] placeholder:text-ink-3 outline-none focus:border-accent transition-colors duration-200 resize-none"
-                  />
-                </div>
+                    {isSending ? (
+                      <>
+                        <Spinner />
+                        Sending...
+                      </>
+                    ) : (
+                      <>
+                        Send Message
+                        <svg
+                          width="14"
+                          height="14"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                        >
+                          <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+                        </svg>
+                      </>
+                    )}
+                  </button>
 
-                <button
-                  type="submit"
-                  className="w-full flex items-center justify-center gap-2 font-mono text-[0.825rem] tracking-[0.05em] px-6 py-3.5 bg-accent text-white rounded-sm hover:bg-[#3399ff] transition-all duration-200 hover:-translate-y-px"
-                >
-                  Send Message
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                  >
-                    <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
-                  </svg>
-                </button>
-              </form>
-            )}
-          </motion.div>
+                  {status === "error" && (
+                    <p className="text-center text-xs text-ink-3 font-mono tracking-wide">
+                      Having trouble?{" "}
+                      <a
+                        href="mailto:nigussiefolikia@gmail.com"
+                        className="text-accent hover:underline"
+                      >
+                        Email me directly
+                      </a>
+                    </p>
+                  )}
+                </form>
+              )}
+            </motion.div>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      {/* Toast notification */}
+      <AnimatePresence>
+        {toast && (
+          <Toast
+            message={toast.message}
+            type={toast.type}
+            onClose={dismissToast}
+          />
+        )}
+      </AnimatePresence>
+    </>
   );
 }
