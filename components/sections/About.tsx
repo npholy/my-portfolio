@@ -5,27 +5,35 @@ import { motion, useInView } from "framer-motion";
 
 const skillCategories = [
   {
-    title: "Languages",
-    skills: ["Python", "JavaScript", "TypeScript", "HTML / CSS"],
+    title: "Programming Languages",
+    skills: ["JavaScript (ES6+)", "Python", "HTML5", "CSS3"],
   },
   {
-    title: "Frameworks & Runtime",
-    skills: ["Django", "Next.js", "Node.js", "Prisma"],
+    title: "Frontend Development",
+    skills: ["React.js", "Next.js", "Responsive Web Design", "API Integration"],
   },
   {
-    title: "Data & Infrastructure",
-    skills: ["PostgreSQL", "REST APIs", "JWT Auth", "Git / GitHub"],
+    title: "Backend Development",
+    skills: ["Django", "Django REST Framework", "Node.js", "Next.js API Routes"],
   },
   {
-    title: "Engineering Concepts",
-    skills: ["MVC Architecture", "API-First Design", "TDD", "CRUD Systems"],
+    title: "Database Technologies",
+    skills: ["PostgreSQL", "SQLite", "Database Modeling", "Prisma ORM"],
+  },
+  {
+    title: "Authentication & Security",
+    skills: ["JWT Authentication", "Bcrypt", "Role-Based Access Control (RBAC)"],
+  },
+  {
+    title: "Tools & Platforms",
+    skills: ["Git", "GitHub", "Postman", "VS Code", "Vercel"],
   },
 ];
 
 const meta = [
   { label: "Location", value: "Adama, Ethiopia" },
   { label: "Education", value: "B.Sc. CSE · ASTU · 2027" },
-  { label: "Focus", value: "Backend · APIs · Scalable Systems" },
+  { label: "Focus", value: "Full-Stack · Backend-Focused" },
 ];
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
@@ -74,27 +82,27 @@ export default function About() {
               variants={item}
               className="font-display font-bold text-[clamp(2rem,4vw,3rem)] tracking-[-0.03em] leading-[1.1] mb-8"
             >
-              Engineer first.
+              Full-Stack Engineer.
               <br />
-              Architect by thinking.
+              Backend-Focused.
             </motion.h2>
             <motion.p
               variants={item}
               className="text-ink-2 font-light leading-[1.9] mb-5"
             >
-              Backend Engineer focused on building scalable, intelligent, and
-              user-centered digital systems. Passionate about backend
-              architecture, AI-assisted platforms, and solving real-world
-              problems through technology.
+              Full-Stack Software Engineer and Computer Science & Engineering student at
+              Adama Science and Technology University with hands-on experience developing
+              modern web applications, scalable RESTful APIs, authentication systems, and
+              database-driven platforms.
             </motion.p>
             <motion.p
               variants={item}
               className="text-ink-2 font-light leading-[1.9] mb-8"
             >
-              Experienced in developing modern web applications using Django,
-              Next.js, Prisma, PostgreSQL, and API-driven architectures — with a
-              strong emphasis on clean engineering, performance, and impactful
-              product design.
+              Graduate of the ALX Software Engineering Program with strong expertise in
+              JavaScript, Python, Next.js, Django, Prisma, PostgreSQL, and modern software
+              engineering practices. Experienced in designing secure backend systems, building
+              responsive user interfaces, and developing maintainable software solutions.
             </motion.p>
 
             <motion.div
@@ -102,7 +110,7 @@ export default function About() {
               className="inline-flex items-center gap-2 font-mono text-[0.72rem] tracking-[0.06em] text-ink-2 bg-bg-3 border border-white/[0.12] px-4 py-2 rounded-sm mb-8"
             >
               <span className="text-accent text-[0.6rem]">✦</span>
-              Graduate — ALX Software Engineering Program
+              ALX Software Engineering Program Graduate
             </motion.div>
 
             <motion.div variants={item} className="flex flex-col gap-3 mt-2">

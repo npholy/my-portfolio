@@ -83,11 +83,10 @@ function Toast({
       className="fixed bottom-6 right-6 z-[100] max-w-sm"
     >
       <div
-        className={`flex items-start gap-3 px-5 py-4 rounded-sm border backdrop-blur-xl shadow-2xl ${
-          type === "success"
-            ? "bg-accent/10 border-accent/30 text-accent"
-            : "bg-red-500/10 border-red-500/30 text-red-400"
-        }`}
+        className={`flex items-start gap-3 px-5 py-4 rounded-sm border backdrop-blur-xl shadow-2xl ${type === "success"
+          ? "bg-accent/10 border-accent/30 text-accent"
+          : "bg-red-500/10 border-red-500/30 text-red-400"
+          }`}
       >
         {/* Icon */}
         <div className="mt-0.5 shrink-0">
@@ -131,6 +130,7 @@ function Toast({
 
         {/* Close */}
         <button
+          type="button"
           onClick={onClose}
           className="shrink-0 opacity-50 hover:opacity-100 transition-opacity mt-0.5"
         >
@@ -262,8 +262,9 @@ export default function Contact() {
                 together.
               </h2>
               <p className="text-[0.95rem] text-ink-2 font-light leading-[1.85] mb-8 max-w-sm">
-                Open to backend engineering roles, collaborative projects, and
-                opportunities where I can contribute to systems that matter.
+                Open to full-stack and backend engineering roles, collaborative software
+                development projects, and opportunities to build scalable systems that solve
+                meaningful problems.
               </p>
 
               <div className="flex flex-col gap-3">
@@ -323,6 +324,7 @@ export default function Contact() {
                     and get back to you as soon as possible.
                   </p>
                   <button
+                    type="button"
                     onClick={() => setStatus("idle")}
                     className="inline-flex items-center gap-1.5 font-mono text-xs tracking-widest text-ink-3 hover:text-accent transition-colors mt-2 group"
                   >
@@ -374,11 +376,10 @@ export default function Contact() {
                           setForm((f) => ({ ...f, [field.id]: e.target.value }))
                         }
                         disabled={isSending}
-                        className={`w-full bg-[#141414] border rounded-sm px-4 py-3 text-ink text-[0.9rem] placeholder:text-ink-3 outline-none transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed ${
-                          fieldErrors[field.id]
-                            ? "border-red-500/50 focus:border-red-500"
-                            : "border-white/[0.07] focus:border-accent"
-                        }`}
+                        className={`w-full bg-[#141414] border rounded-sm px-4 py-3 text-ink text-[0.9rem] placeholder:text-ink-3 outline-none transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed ${fieldErrors[field.id]
+                          ? "border-red-500/50 focus:border-red-500"
+                          : "border-white/[0.07] focus:border-accent"
+                          }`}
                       />
                       {fieldErrors[field.id] && (
                         <p className="text-red-400 text-xs font-mono mt-1.5 tracking-wide">
@@ -406,11 +407,10 @@ export default function Contact() {
                         setForm((f) => ({ ...f, message: e.target.value }))
                       }
                       disabled={isSending}
-                      className={`w-full bg-[#141414] border rounded-sm px-4 py-3 text-ink text-[0.9rem] placeholder:text-ink-3 outline-none transition-colors duration-200 resize-none disabled:opacity-50 disabled:cursor-not-allowed ${
-                        fieldErrors.message
-                          ? "border-red-500/50 focus:border-red-500"
-                          : "border-white/[0.07] focus:border-accent"
-                      }`}
+                      className={`w-full bg-[#141414] border rounded-sm px-4 py-3 text-ink text-[0.9rem] placeholder:text-ink-3 outline-none transition-colors duration-200 resize-none disabled:opacity-50 disabled:cursor-not-allowed ${fieldErrors.message
+                        ? "border-red-500/50 focus:border-red-500"
+                        : "border-white/[0.07] focus:border-accent"
+                        }`}
                     />
                     {fieldErrors.message && (
                       <p className="text-red-400 text-xs font-mono mt-1.5 tracking-wide">

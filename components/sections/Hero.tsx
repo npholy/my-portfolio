@@ -118,6 +118,7 @@ export default function Hero() {
           className="flex gap-4 flex-wrap mb-16"
         >
           <button
+            type="button"
             onClick={() => scrollToSection("#projects")}
             className="inline-flex items-center gap-2 font-mono text-[0.825rem] tracking-[0.05em] px-7 py-3 bg-accent text-white rounded-sm hover:bg-accent-light transition-all duration-200 hover:-translate-y-px"
           >
@@ -134,6 +135,7 @@ export default function Hero() {
             </svg>
           </button>
           <button
+            type="button"
             onClick={() => scrollToSection("#contact")}
             className="inline-flex items-center gap-2 font-mono text-[0.825rem] tracking-[0.05em] px-7 py-3 bg-transparent text-ink-2 border border-white/[0.12] rounded-sm hover:text-ink hover:border-white/20 transition-all duration-200"
           >

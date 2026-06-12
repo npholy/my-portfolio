@@ -1,6 +1,5 @@
 "use client";
 
-import { Button, buttonVariants } from "@/components/ui/button";
 import Navbar from "@/components/ui/Navbar";
 import About from "@/components/sections/About";
 import Projects from "@/components/sections/Projects";
@@ -51,15 +50,15 @@ const socialLinks: {
   external: boolean;
   icon: ComponentType<{ className?: string }>;
 }[] = [
-  { label: "GitHub", href: "https://github.com/npholy", external: true, icon: Github },
-  {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/in/folikia-nigussie/",
-    external: true,
-    icon: Linkedin,
-  },
-  { label: "Email", href: MAILTO, external: false, icon: Mail },
-];
+    { label: "GitHub", href: "https://github.com/npholy", external: true, icon: Github },
+    {
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/in/folikia-nigussie/",
+      external: true,
+      icon: Linkedin,
+    },
+    { label: "Email", href: MAILTO, external: false, icon: Mail },
+  ];
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
@@ -134,6 +133,7 @@ export default function Home() {
                 Folikia Nigussie
               </p>
               <button
+                type="button"
                 onClick={() => {
                   const el = document.querySelector('#contact');
                   if (el) el.scrollIntoView({ behavior: 'smooth' });
@@ -152,7 +152,7 @@ export default function Home() {
               className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.1em] text-[#888888] border border-border px-3 py-1.5 rounded-sm mb-8"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
-              Backend Engineer · Adama, Ethiopia
+              Full-Stack Software Engineer · Adama, Ethiopia
             </motion.p>
 
             <motion.h1
@@ -164,8 +164,8 @@ export default function Home() {
               style={{ fontSize: "clamp(2rem, 5.5vw, 3.75rem)" }}
             >
               Building scalable{" "}
-              <span className="text-[#888888]">backend systems</span>{" "}
-              <span className="text-accent">for real impact.</span>
+              <span className="text-[#888888]">web applications</span>{" "}
+              <span className="text-accent">with backend expertise.</span>
             </motion.h1>
 
             <motion.p
@@ -175,9 +175,9 @@ export default function Home() {
               animate="show"
               className="max-w-[560px] text-base sm:text-lg text-[#888888] font-light leading-[1.85] mb-10"
             >
-              I design and build the infrastructure that powers reliable digital
-              products — from authentication systems and API architectures to
-              AI-assisted platforms that solve real-world problems at scale.
+              Full-Stack Software Engineer specializing in backend development, RESTful
+              API design, authentication systems, and database architecture. I build secure,
+              scalable web applications that solve real-world problems.
             </motion.p>
 
             <motion.div
@@ -187,20 +187,16 @@ export default function Home() {
               animate="show"
               className="flex flex-wrap gap-4 mb-12"
             >
-              <Button
-                render={<a href="#projects" />}
-                nativeButton={false}
-                className="bg-accent text-white hover:bg-accent-light border-transparent font-mono text-sm tracking-wide px-7 py-3 h-auto rounded-sm gap-2"
+              <a
+                href="#projects"
+                className="inline-flex items-center justify-center gap-2 bg-accent text-white hover:bg-accent-light border border-transparent font-mono text-sm tracking-wide px-7 py-3 rounded-sm transition-all duration-200 hover:-translate-y-px"
               >
                 View Projects
                 <ArrowRight className="size-4" />
-              </Button>
+              </a>
               <a
                 href={MAILTO}
-                className={buttonVariants({
-                  variant: "outline",
-                  className: "font-mono text-sm tracking-wide px-7 py-3 h-auto rounded-sm text-ink-2 border-border-2 bg-transparent hover:text-ink hover:border-white/20 hover:bg-transparent gap-2"
-                })}
+                className="inline-flex items-center justify-center gap-2 font-mono text-sm tracking-wide px-7 py-3 rounded-sm text-ink-2 border border-border bg-transparent hover:text-ink hover:border-white/20 transition-all duration-200"
               >
                 Let&apos;s connect
               </a>
@@ -214,15 +210,15 @@ export default function Home() {
               className="flex flex-col sm:flex-row flex-wrap items-start sm:items-center gap-4 sm:gap-8 font-mono text-sm text-[#888888]"
             >
               <span>
-                <strong className="text-ink font-display text-lg">4+</strong> years
+                <strong className="text-ink font-display text-lg">4+</strong> Production Projects
               </span>
               <span className="hidden sm:inline text-[#888888]">•</span>
               <span>
-                <strong className="text-ink font-display text-lg">3+</strong> projects
+                <strong className="text-ink font-display text-lg">3+</strong> Backend Systems
               </span>
               <span className="hidden sm:inline text-[#888888]">•</span>
               <span>
-                <strong className="text-ink font-display text-lg">ALX</strong> Graduate
+                <strong className="text-ink font-display text-lg">ALX</strong> SE Graduate
               </span>
             </motion.div>
           </div>

@@ -24,35 +24,40 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Folikia Nigussie — Backend Engineer",
+  title: "Folikia Nigussie — Full-Stack Software Engineer",
   description:
-    "Backend Engineer focused on building scalable, intelligent, and user-centered digital systems. Experienced in Django, Next.js, Prisma, PostgreSQL, and API-driven architectures.",
+    "Full-Stack Software Engineer with expertise in backend development, RESTful API design, authentication systems, and database architecture. Experienced in JavaScript, Python, Next.js, Django, Prisma, PostgreSQL, and modern software engineering practices.",
   keywords: [
-    "Backend Engineer",
+    "Full-Stack Software Engineer",
+    "Backend Developer",
     "Software Engineer",
+    "RESTful API Development",
     "Django",
     "Next.js",
     "PostgreSQL",
-    "API Architecture",
+    "Authentication Systems",
+    "Database Architecture",
+    "JavaScript",
+    "Python",
     "Ethiopia",
     "Adama",
   ],
-  authors: [{ name: "Folikia Nigussie" }],
-  creator: "Folikia Nigussie",
+  authors: [{ name: "Folikia Nigussie Haile" }],
+  creator: "Folikia Nigussie Haile",
   openGraph: {
     type: "website",
     locale: "en_US",
     url: "https://folikia.dev",
-    title: "Folikia Nigussie — Backend Engineer",
+    title: "Folikia Nigussie — Full-Stack Software Engineer",
     description:
-      "Backend Engineer focused on scalable systems, AI-assisted platforms, and real-world problem solving.",
+      "Full-Stack Software Engineer specializing in backend development, RESTful API design, authentication systems, and database architecture. Building scalable web applications that solve real-world problems.",
     siteName: "Folikia Nigussie Portfolio",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Folikia Nigussie — Backend Engineer",
+    title: "Folikia Nigussie — Full-Stack Software Engineer",
     description:
-      "Backend Engineer focused on scalable systems, AI-assisted platforms, and real-world problem solving.",
+      "Full-Stack Software Engineer specializing in backend development, RESTful API design, and database architecture.",
   },
   robots: {
     index: true,

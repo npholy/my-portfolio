@@ -8,19 +8,19 @@ const timeline = [
     date: "2023 – Present",
     title: "B.Sc. Computer Science & Engineering",
     org: "Adama Science and Technology University",
-    desc: "Pursuing a rigorous CS & Engineering degree with a focus on systems thinking, algorithm design, and software architecture. Expected graduation 2027.",
+    desc: "Pursuing a Bachelor of Science in Computer Science & Engineering with focus on software engineering, database systems, data structures and algorithms, object-oriented programming, computer networks, and operating systems. Expected graduation 2027.",
   },
   {
     date: "2023 – 2024",
-    title: "Software Engineering Graduate",
-    org: "ALX Africa — SE Program",
-    desc: "Completed the intensive ALX Software Engineering curriculum — a rigorous, project-based program covering full-stack development, systems programming, and professional engineering practices.",
+    title: "ALX Software Engineering Program",
+    org: "ALX Africa",
+    desc: "Successfully completed the intensive ALX Software Engineering Program covering full-stack software development, backend engineering, frontend development, database design, REST API development, Git and GitHub workflows, and professional software engineering foundations.",
   },
   {
-    date: "2024",
-    title: "Backend Systems Development",
+    date: "2024 – Present",
+    title: "Full-Stack Developer | Academic & Personal Projects",
     org: "Independent Engineering Projects",
-    desc: "Designed and shipped four full-stack projects spanning healthcare, fintech, emergency response, and AI — demonstrating production-level backend engineering across diverse domains.",
+    desc: "Designed and developed full-stack web applications using Next.js, Django, PostgreSQL, and Prisma. Built secure authentication and authorization systems using JWT and Bcrypt. Developed scalable RESTful APIs supporting user management, task tracking, and content management. Implemented filtering, sorting, pagination, and search functionality. Designed relational database structures and optimized data retrieval using ORM technologies.",
   },
 ];
 

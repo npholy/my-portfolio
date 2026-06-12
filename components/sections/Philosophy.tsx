@@ -6,18 +6,18 @@ import { motion, useInView } from "framer-motion";
 const pillars = [
   {
     num: "01 / ARCHITECTURE",
-    title: "API-First Design",
-    body: "Every system I build starts with the contract. Clean, versioned APIs that separate concerns and enable parallel development — because the interface outlasts the implementation.",
+    title: "RESTful API Design",
+    body: "Every system starts with clean API contracts. I design RESTful APIs that follow MVC architecture, separate concerns clearly, and enable scalable development — because well-structured interfaces enable maintainable systems.",
   },
   {
-    num: "02 / SCALABILITY",
-    title: "Build for Scale Early",
-    body: "Premature optimization is a trap, but architectural inflexibility is worse. I design data models and service boundaries that can grow without full rewrites.",
+    num: "02 / SECURITY",
+    title: "Authentication & Authorization",
+    body: "Security is foundational. I implement JWT authentication, bcrypt password hashing, and role-based access control (RBAC) to ensure user data is protected and access is properly managed across all application layers.",
   },
   {
-    num: "03 / QUALITY",
-    title: "Clean, Maintainable Code",
-    body: "Code is read far more than it's written. I prioritize clarity, modularity, and test coverage so the next engineer — or future me — can move fast with confidence.",
+    num: "03 / DATABASE",
+    title: "Database Architecture",
+    body: "Data modeling decisions impact everything. I design normalized relational database structures, optimize queries with ORMs, and build scalable data layers that support application growth and maintain data integrity.",
   },
 ];
 

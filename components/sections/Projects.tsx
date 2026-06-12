@@ -14,31 +14,31 @@ interface Project {
 const projects: Project[] = [
   {
     num: "01",
-    name: "CareLink",
-    tagline: "Healthcare platform improving accessibility and care coordination with robust backend systems and API architecture.",
-    tech: ["Django", "PostgreSQL", "REST API", "Python"],
-    github: "https://github.com/npholy/CareLink",
+    name: "Kuriftu AI",
+    tagline: "AI-powered cultural exploration platform designed to help users discover Ethiopian destinations, cultural experiences, and tourism opportunities with intelligent recommendation features and personalized insights.",
+    tech: ["Next.js", "AI Integration", "JavaScript", "PostgreSQL"],
+    github: "https://github.com/mosisafeyissa/Kuriftu-AI-Cultural-Exploration-Platform",
   },
   {
     num: "02",
-    name: "Digital Broker Platform",
-    tagline: "Modern brokerage workflow platform featuring secure authentication, scalable APIs, and process automation.",
-    tech: ["Django", "PostgreSQL", "REST API", "JWT Auth", "Python"],
-    github: "https://github.com/npholy/digital-broker-platform",
-  },
-  {
-    num: "03",
     name: "Smart Emergency Response System",
-    tagline: "Mission-critical emergency dispatch platform built for real-time coordination and rapid infrastructure response.",
-    tech: ["Next.js", "Prisma", "PostgreSQL", "REST API"],
+    tagline: "Platform focused on improving emergency response coordination and public safety with location-aware functionalities supporting rapid incident reporting, emergency assistance workflows, and reliable communication systems.",
+    tech: ["Web Technologies", "Geolocation Services", "JavaScript"],
     github: "https://github.com/haradejene/smart-emergency-response-system",
   },
   {
+    num: "03",
+    name: "Digital Broker Platform",
+    tagline: "Digital platform connecting users with brokerage and service opportunities through centralized system with secure workflows, backend structures for managing user data and transactions, and scalable architecture principles.",
+    tech: ["Web Technologies", "Database Management", "Secure Workflows"],
+    github: "https://github.com/npholy/digital-broker-platform",
+  },
+  {
     num: "04",
-    name: "Kuriftu AI",
-    tagline: "AI integration and cultural discovery platform designed for immersive digital experiences with cultural intelligence.",
-    tech: ["AI Integration", "Next.js", "Prisma", "PostgreSQL", "REST API"],
-    github: "https://github.com/mosisafeyissa/Kuriftu-AI-Cultural-Exploration-Platform",
+    name: "CareLink",
+    tagline: "Healthcare-focused digital platform improving access to critical health information with patient-centered experiences, healthcare accessibility features, application architecture planning, and workflow design focused on maintainability.",
+    tech: ["Modern Web Technologies", "Healthcare Solutions"],
+    github: "https://github.com/npholy/CareLink",
   },
 ];
 
@@ -133,9 +133,9 @@ export default function Projects() {
               Featured Work
             </div>
             <h2 className="font-display font-bold text-[clamp(2rem,4vw,3rem)] tracking-[-0.03em] leading-[1.1]">
-              Projects built
+              Featured projects
               <br />
-              for production.
+              solving real problems.
             </h2>
           </motion.div>
           <motion.a

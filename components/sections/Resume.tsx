@@ -23,19 +23,19 @@ export default function Resume() {
                 Resume & Qualifications
               </div>
               <h2 className="font-display font-bold text-[clamp(2rem,4vw,3rem)] tracking-[-0.03em] leading-[1.1] mb-6">
-                Looking for the
+                Full technical
                 <br />
-                full background?
+                background.
               </h2>
               <p className="text-[0.95rem] text-ink-2 font-light leading-[1.85] mb-8 max-w-xl">
-                Get a comprehensive view of my academic milestones, technical certifications, and project history. My resume outlines my backend architecture experience, systems engineering background, and academic coursework in B.Sc. CSE.
+                Complete overview of my full-stack software engineering experience, backend development expertise, technical certifications, and professional development. Includes authentication systems implementation, database architecture projects, and comprehensive project portfolio.
               </p>
             </motion.div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
               {[
-                { title: "ALX SE Certificate", desc: "Rigorous software engineering certification program." },
-                { title: "B.Sc. CSE Coursework", desc: "Algorithms, Database systems, Network architecture." },
+                { title: "ALX Software Engineering", desc: "Full-stack development, backend engineering, REST API development, Git/GitHub." },
+                { title: "B.Sc. CSE Coursework", desc: "Software engineering, database systems, data structures, OOP, networks." },
               ].map((item, i) => (
                 <motion.div
                   key={item.title}
@@ -63,7 +63,7 @@ export default function Resume() {
             >
               {/* Accent top gradient bar */}
               <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-accent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-              
+
               <div className="w-16 h-16 mx-auto mb-6 bg-accent/10 border border-accent/20 rounded-sm flex items-center justify-center text-accent">
                 <svg
                   width="24"
@@ -86,11 +86,11 @@ export default function Resume() {
                 Curriculum Vitae
               </h3>
               <p className="text-xs text-ink-3 font-light leading-relaxed mb-6">
-                PDF format · Updated May 2026
+                PDF format · Updated June 2026
               </p>
 
               <a
-                href="/resume/FOLIKIA's resume.pdf"
+                href="/resume/Folikia's Resume F.pdf"
                 download="Folikia_Nigussie_Resume.pdf"
                 className="w-full inline-flex items-center justify-center gap-2 font-mono text-[0.8rem] tracking-[0.05em] px-6 py-3.5 bg-accent text-white rounded-sm hover:bg-accent-light transition-all duration-200"
               >
